@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D / Blender Тесті</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#eef3f7; padding:20px; }
+  h1 { text-align:center; color:#1a73e8; }
+  .q { background:white; padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 0 5px rgba(0,0,0,0.1); }
+  button {
+    display:block; margin:20px auto; padding:12px 25px;
+    background:#1a73e8; color:#fff; border:none; border-radius:10px; cursor:pointer;
+  }
+  button:hover { background:#0c57b4; }
+  #result { text-align:center; font-size:22px; margin-top:20px; font-weight:bold; }
+  .correct { color:green; font-weight:bold; }
+  .wrong { color:red; font-weight:bold; }
+  .answerBox { background:#fff; padding:10px; margin-top:10px; border-left:5px solid #1a73e8; border-radius:8px; }
+</style>
+</head>
+<body>
+
+<h1>3D / Blender / Modeling Тест</h1>
+
+<div id="questions"></div>
+
+<button onclick="finishTest()">Нәтижені шығару</button>
+<div id="result"></div>
+<div id="answers"></div>
+
+<script>
+// -------------------------------------
+// ТЕСТ МӘЛІМЕТТЕРІ (СҰРАҚТАР + ЖАУАПТАР)
+// -------------------------------------
+const data = [
+  ["Неліктен басып шығарар алдында соңғы үлгіні тексеру керек?", ["Материалды өзгерту үшін","Камераны дайындау үшін","Тор қателерін, қиылысулар мен үзілістерді болдырмау үшін"], 2],
+  ["Алдын ала басып шығарудан кейінгі модель өлшемі дұрыс болмаса ше?", ["Түсін өзгерту","Сызбаны толық қайта нақтылау","SketchUp өлшемдерін түзету"], 2],
+  ["Неліктен ретопология міндетті?", ["УК жою","Тор тығыздығын азайту","Материал өзгерту"], 1],
+  ["Тегіс топология үшін құрал?", ["Knife Tool","Shrinkwrap","Bevel"], 1],
+  ["Dyntopo бақылаусыз болса?", ["Тор тым тығыз болады","Жарық өзгереді","UV жоғалады"], 0],
+  ["Ретопологияға қай режим жақсы?", ["Wireframe","Rendered","Solid"], 0],
+  ["Ретоподан кейін UV неге қайта жасайды?", ["Қалыпты bake үшін","Түс өзгерту","Экспорт тездету"], 0],
+  ["Қисық бойымен қайталау?", ["Array + Curve","Boolean","Subdivision"], 0],
+  ["Merge by Distance не үшін?", ["Қайталанатын шыңдарды жою","Көлем үлкейту","Материал өзгерту"], 0],
+  ["Boolean неліктен артефакт береді?", ["Нормаль қате","Жарық дұрыс емес","Камера қате"], 0],
+];
+
+// -----------------------------
+// ТЕСТТІ ЭКРАНҒА ШЫҒАРУ
+// -----------------------------
+let html = "";
+data.forEach((q,i)=>{
+  html += <div class='q'><b>${i+1}. ${q[0]}</b><br>;
+  q[1].forEach((a,j)=>{
+    html += <label><input type='radio' name='q${i}' value='${j}'> ${a}</label><br>;
+  });
+  html += "</div>";
+});
+document.getElementById("questions").innerHTML = html;
+
+// -----------------------------
+// НӘТИЖЕ ШЫҒАРАТЫН ФУНКЦИЯ
+// -----------------------------
+function finishTest(){
+  let score = 0;
+  let answerHtml = "";
+
+  data.forEach((q,i)=>{
+    const sel = document.querySelector(input[name='q${i}']:checked);
+    let user = sel ? Number(sel.value) : -1;
+
+    if(user === q[2]) score++;
+
+    answerHtml += `<div class='answerBox'>
+      <b>${i+1}. ${q[0]}</b><br>
+      Сенің жауабың: ${user === -1 ? "<span class='wrong'>Таңдалмаған</span>" : q[1][user]}<br>
+      Дұрыс жауап: <span class='correct'>${q[1][q[2]]}</span><br>
+      ${user === q[2] ? "<span class='correct'>✔ Дұрыс</span>" : "<span class='wrong'>✘ Қате</span>"}
+    </div>`;
+  });
+
+  document.getElementById("result").innerHTML =
+    Сіз ${score} / ${data.length} дұрыс жауап бердіңіз!;
+
+  document.getElementById("answers").innerHTML = answerHtml;
+}
+</script>
+
+</body>
+</html>
